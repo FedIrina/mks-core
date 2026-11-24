@@ -55,6 +55,7 @@ class MKS_Core_Countdown {
 			array(
 				'until' => '',
 				'title' => '',
+				'url'   => '',
 			),
 			$atts,
 			'mks_countdown'
@@ -75,6 +76,7 @@ class MKS_Core_Countdown {
 			array(
 				'until' => '',
 				'title' => '',
+				'url'   => '',
 			)
 		);
 
@@ -111,7 +113,14 @@ class MKS_Core_Countdown {
 
 		$title = '' !== $args['title'] ? $args['title'] : __( 'До конца акции осталось', 'mks-core' );
 
-		$html  = '<div class="mks-countdown" data-until="' . esc_attr( $until->format( 'Y-m-d\TH:i:sP' ) ) . '">';
+		$tag   = '' !== $args['url'] ? 'a' : 'div';
+		$html  = '<' . $tag . ' class="mks-countdown"';
+
+		if ( 'a' === $tag ) {
+			$html .= ' href="' . esc_url( $args['url'] ) . '"';
+		}
+
+		$html .= ' data-until="' . esc_attr( $until->format( 'Y-m-d\TH:i:sP' ) ) . '">';
 		$html .= '<div class="mks-countdown__title">' . esc_html( $title ) . '</div>';
 		$html .= '<div class="mks-countdown__units">';
 
@@ -122,7 +131,7 @@ class MKS_Core_Countdown {
 			$html .= '</div>';
 		}
 
-		$html .= '</div></div>';
+		$html .= '</div></' . $tag . '>';
 
 		return $html;
 	}

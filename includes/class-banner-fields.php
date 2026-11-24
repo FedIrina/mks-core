@@ -22,7 +22,29 @@ class MKS_Core_Banner_Fields {
 	 */
 	public static function init() {
 		add_action( 'acf/init', array( __CLASS__, 'register' ) );
+		add_action( 'add_meta_boxes', array( __CLASS__, 'remove_banner_information_box' ), 100 );
 		add_filter( 'acf/validate_value/key=field_mks_countdown_until', array( __CLASS__, 'validate_until' ), 10, 4 );
+	}
+
+	/**
+	 * Убирает мета-бокс Banner Information: его поля перенесены в группу ACF.
+	 */
+	public static function remove_banner_information_box() {
+		global $wp_meta_boxes;
+
+		if ( empty( $wp_meta_boxes['banner'] ) ) {
+			return;
+		}
+
+		foreach ( $wp_meta_boxes['banner'] as $context => $priorities ) {
+			foreach ( $priorities as $boxes ) {
+				foreach ( array_keys( $boxes ) as $box_id ) {
+					if ( 0 === strpos( $box_id, 'my-custom-fields' ) ) {
+						remove_meta_box( $box_id, 'banner', $context );
+					}
+				}
+			}
+		}
 	}
 
 	/**
@@ -71,6 +93,27 @@ class MKS_Core_Banner_Fields {
 						'library'       => 'all',
 					),
 					array(
+						'key'          => 'field_mks_banner_target_url',
+						'name'         => '_ikcf_target_url',
+						'label'        => __( 'Target URL', 'mks-core' ),
+						'instructions' => __( 'Ссылка, по которой переходит пользователь при клике на баннер.', 'mks-core' ),
+						'type'         => 'text',
+					),
+					array(
+						'key'          => 'field_mks_banner_cta_text',
+						'name'         => '_ikcf_cta_text',
+						'label'        => __( 'Call To Action Text', 'mks-core' ),
+						'instructions' => __( 'Текст кнопки призыва к действию. Оставьте пустым, чтобы скрыть кнопку.', 'mks-core' ),
+						'type'         => 'text',
+					),
+					array(
+						'key'          => 'field_mks_banner_css_class',
+						'name'         => '_ikcf_css_class',
+						'label'        => __( 'CSS Class', 'mks-core' ),
+						'instructions' => __( 'Дополнительные CSS-классы для баннера.', 'mks-core' ),
+						'type'         => 'text',
+					),
+					array(
 						'key'       => 'field_mks_timer_tab',
 						'label'     => __( 'Таймер', 'mks-core' ),
 						'type'      => 'tab',
@@ -108,6 +151,13 @@ class MKS_Core_Banner_Fields {
 						'label'         => __( 'Заголовок таймера', 'mks-core' ),
 						'type'          => 'text',
 						'default_value' => __( 'До конца акции осталось', 'mks-core' ),
+					),
+					array(
+						'key'          => 'field_mks_timer_target_url',
+						'name'         => 'timer_target_url',
+						'label'        => __( 'Target URL', 'mks-core' ),
+						'instructions' => __( 'Ссылка для акции на период работы таймера.', 'mks-core' ),
+						'type'         => 'text',
 					),
 				),
 				'location'              => array(
