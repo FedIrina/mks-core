@@ -25,10 +25,15 @@ require_once MKS_CORE_DIR . '/includes/class-settings.php';
 require_once MKS_CORE_DIR . '/includes/class-rest-stock.php';
 require_once MKS_CORE_DIR . '/includes/class-category-badge.php';
 require_once MKS_CORE_DIR . '/includes/class-banner-fields.php';
+require_once MKS_CORE_DIR . '/includes/class-slider-fields.php';
 require_once MKS_CORE_DIR . '/includes/class-countdown.php';
+require_once MKS_CORE_DIR . '/includes/class-svg-upload.php';
 
 // The timer does not depend on WooCommerce or ACF, so it runs unconditionally.
 MKS_Core_Countdown::init();
+
+// SVG-загрузка тоже не зависит от WooCommerce и ACF.
+MKS_Core_Svg_Upload::init();
 
 add_action( 'init', 'mks_core_load_textdomain' );
 
@@ -62,6 +67,7 @@ add_action( 'plugins_loaded', 'mks_core_bootstrap' );
 function mks_core_bootstrap() {
 	if ( function_exists( 'acf_add_local_field_group' ) ) {
 		MKS_Core_Banner_Fields::init();
+		MKS_Core_Slider_Fields::init();
 	} else {
 		add_action( 'admin_notices', 'mks_core_acf_missing_notice' );
 	}
