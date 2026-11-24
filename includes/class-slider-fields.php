@@ -102,11 +102,12 @@ class MKS_Core_Slider_Fields {
 								),
 							),
 							array(
-								'key'     => 'field_684fec1306a9b',
-								'label'   => __( 'Ссылка кнопки', 'mks-core' ),
-								'name'    => 'slide_button_url',
-								'type'    => 'text',
-								'wrapper' => array(
+								'key'          => 'field_684fec1306a9b',
+								'label'        => __( 'Ссылка слайда', 'mks-core' ),
+								'instructions' => __( 'Ссылка для перехода по клику на весь слайд и на кнопку.', 'mks-core' ),
+								'name'         => 'slide_button_url',
+								'type'         => 'text',
+								'wrapper'      => array(
 									'width' => '50',
 								),
 							),
