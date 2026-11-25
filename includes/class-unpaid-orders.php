@@ -21,6 +21,9 @@ class MKS_Core_Unpaid_Orders {
 	/** Способы оплаты, при которых заказ неоплачен по своей природе. */
 	const OFFLINE_PAYMENT_METHODS = array( 'cod', 'bacs', 'cheque' );
 
+	/** Опция-переключатель: заглушить письма ровно на один прогон автоотмены. */
+	const MUTE_ONCE_OPTION = 'mks_unpaid_cancel_mute_once';
+
 	/**
 	 * Подключает фильтр автоотмены и мьют писем об отмене.
 	 */
@@ -30,11 +33,18 @@ class MKS_Core_Unpaid_Orders {
 	}
 
 	/**
-	 * Отключает письмо «Заказ отменён» на время прогона автоотмены.
+	 * Отключает письмо «Заказ отменён» на время одного прогона автоотмены.
 	 *
 	 * Иначе за один запуск уходит письмо по каждому отменённому заказу.
+	 * Флаг снимается сразу, поэтому следующие прогоны отправляют письма как обычно.
 	 */
 	public static function mute_cancelled_order_email() {
+		if ( ! get_option( self::MUTE_ONCE_OPTION ) ) {
+			return;
+		}
+
+		delete_option( self::MUTE_ONCE_OPTION );
+
 		add_filter( 'woocommerce_email_enabled_cancelled_order', '__return_false' );
 	}
 
