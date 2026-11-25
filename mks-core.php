@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       MKS Core
  * Description:       Общий функционал интернет-магазина (REST API остатков и др.).
- * Version:           0.6.5
+ * Version:           0.6.6
  * Requires at least: 5.9
  * Requires PHP:      7.4
  * Requires Plugins:  woocommerce
@@ -16,13 +16,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MKS_CORE_VERSION', '0.6.5' );
+define( 'MKS_CORE_VERSION', '0.6.6' );
 define( 'MKS_CORE_FILE', __FILE__ );
 define( 'MKS_CORE_DIR', dirname( __FILE__ ) );
 
 require_once MKS_CORE_DIR . '/includes/class-roles.php';
 require_once MKS_CORE_DIR . '/includes/class-settings.php';
 require_once MKS_CORE_DIR . '/includes/class-rest-stock.php';
+require_once MKS_CORE_DIR . '/includes/class-order-emails.php';
 require_once MKS_CORE_DIR . '/includes/class-category-badge.php';
 require_once MKS_CORE_DIR . '/includes/class-banner-fields.php';
 require_once MKS_CORE_DIR . '/includes/class-slider-fields.php';
@@ -79,6 +80,7 @@ function mks_core_bootstrap() {
 
 	MKS_Core_Settings::init();
 	MKS_Core_REST_Stock::init();
+	MKS_Core_Order_Emails::init();
 	MKS_Core_Category_Badge::init();
 }
 
